@@ -1,0 +1,810 @@
+/* =========================================
+   1. CORE CONFIGURATION & VARIABLES (SOFT THEME)
+   ========================================= */
+
+   html, body {
+    height: 100%;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Soft premium font stack */
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", sans-serif;
+  }
+  
+  .masterWrapper {
+    width: 100%;
+    min-height: 100vh;
+    color: #ffffff;
+    position: relative;
+    overflow-x: hidden;
+    padding-bottom: 100px;
+    
+    /* --- THE SOFTNESS RECIPE --- */
+    --glass-bg: rgba(20, 20, 25, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-highlight: rgba(255, 255, 255, 0.3); /* The Shiny Top Border */
+    --glass-shadow: 
+        0 20px 40px -10px rgba(0,0,0,0.6), 
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+        0 0 0 1px rgba(255, 255, 255, 0.05);
+    
+    --text-muted: #9CA3AF;
+    --ease-soft: cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+  
+  .contentFrame {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 2;
+  }
+  
+  /* =========================================
+     2. BACKGROUND SYSTEM (STRICT - NO OVERLAYS)
+     ========================================= */
+  
+  /* STRICT COLOR BASE - EXACT AS REQUESTED */
+  .bgGlassyClean {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(180deg, #050506 0%, #0b0b0d 60%);
+    overflow: hidden;
+    z-index: -10;
+  }
+  
+  /* REMOVED: .noiseOverlay */
+  /* REMOVED: .orbPrimary */
+  /* Ab background bilkul clean hai, koi chedkhani nahi */
+  
+  /* =========================================
+     3. HERO SECTION (REFINED)
+     ========================================= */
+  .heroContainer {
+    padding-top: 180px;
+    padding-bottom: 140px; 
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .heroTopMeta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06); 
+    padding-bottom: 20px;
+  }
+  
+  .statusIndicator {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #4ade80; /* Softer Green */
+    font-weight: 500;
+  }
+  
+  .blinkDot {
+    width: 6px;
+    height: 6px;
+    background-color: #4ade80;
+    border-radius: 50%;
+    box-shadow: 0 0 15px rgba(74, 222, 128, 0.6);
+    animation: blinker 3s infinite ease-in-out;
+  }
+  
+  @keyframes blinker {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.9); }
+  }
+  
+  .brandChip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 8px 16px;
+    border-radius: 100px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  
+  .heroHeadline {
+    font-size: 6.5rem; 
+    font-weight: 700;
+    line-height: 1.0; 
+    margin: 0 0 50px 0;
+    letter-spacing: -0.04em;
+    color: #fff;
+    display: block; 
+  }
+  
+  .revealText {
+    color: #ffffff;
+    display: block; 
+  }
+  
+  .gradientHeading {
+    background: linear-gradient(180deg, #ffffff 20%, #9ca3af 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+  }
+  
+  .heroTagline {
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--text-muted);
+    margin-bottom: 90px;
+    max-width: 700px;
+    padding-left: 0; 
+  }
+  
+  .editorialLayout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    position: relative;
+    padding-top: 50px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  
+  .editorialText {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.6);
+    margin: 0;
+    font-weight: 400;
+  }
+  
+  /* =========================================
+     4. PHILOSOPHY SECTION (SOFT PILLS)
+     ========================================= */
+  .philosophySection {
+    margin-top: 120px; 
+    margin-bottom: 160px;
+    padding-top: 40px;
+  }
+  
+  .sectionIdentifier {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #666;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    font-weight: 600;
+  }
+  
+  .iconGold {
+    color: #ccc;
+  }
+  
+  .philosophyTitle {
+    font-size: 3rem;
+    margin: 0 0 30px 0;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+  
+  .philosophyDesc {
+    font-size: 1.3rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+    max-width: 900px;
+    margin-bottom: 50px;
+  }
+  
+  .pillContainer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 30px;
+  }
+  
+  .glassPill {
+    padding: 12px 24px;
+    border-radius: 100px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.8);
+    transition: all 0.4s var(--ease-soft);
+    backdrop-filter: blur(10px);
+  }
+  
+  .glassPill:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+  }
+  
+  .smallCaption {
+    font-size: 0.95rem !important;
+    color: rgba(255, 255, 255, 0.3) !important;
+    margin: 0 !important;
+  }
+  
+  /* =========================================
+     5. CORE SOLUTIONS (SOFT GLASS CARDS)
+     ========================================= */
+  .coreSection {
+    margin-bottom: 180px;
+  }
+  
+  .sectionHeader {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 70px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding-bottom: 25px;
+  }
+  
+  .sectionTitle {
+    font-size: 3.5rem;
+    margin: 0;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    background: linear-gradient(180deg, #fff 20%, #777 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .lineSpacer {
+    flex-grow: 1;
+  }
+  
+  .cardLayout {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+  
+  .glassPanel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(40px) saturate(180%);
+    -webkit-backdrop-filter: blur(40px) saturate(180%);
+    
+    border: 1px solid var(--glass-border);
+    border-top: 1px solid var(--glass-highlight); 
+    
+    border-radius: 32px;
+    padding: 40px;
+    
+    box-shadow: var(--glass-shadow);
+    
+    display: flex;
+    flex-direction: column;
+    transition: all 0.5s var(--ease-soft);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .glassPanel:hover {
+    transform: translateY(-8px);
+    background: rgba(30, 30, 35, 0.7);
+    border-top-color: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 40px 80px -20px rgba(0,0,0,0.7);
+  }
+  
+  .panelIcon {
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 18px; 
+    margin-bottom: 30px;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 0 20px rgba(255,255,255,0.05);
+  }
+  
+  .panelTitle {
+    font-size: 1.4rem;
+    margin: 0 0 15px 0;
+    font-weight: 600;
+    color: #fff;
+  }
+  
+  .panelText {
+    color: var(--text-muted);
+    line-height: 1.65;
+    margin-bottom: 30px;
+    flex-grow: 1;
+    font-size: 1rem;
+  }
+  
+  .metaRow {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.35);
+    margin-bottom: 25px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  
+  .bulletList {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 30px 0;
+  }
+  
+  .bulletList li {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+    padding-left: 20px;
+    position: relative;
+  }
+  
+  .bulletList li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+  }
+  
+  .panelFooter {
+    font-size: 0.85rem !important;
+    color: rgba(255, 255, 255, 0.3) !important;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    margin: 0 !important;
+  }
+  
+  /* =========================================
+     6. TECHNICAL SERVICES
+     ========================================= */
+  .techSection {
+    margin-bottom: 200px;
+  }
+  
+  .sectionSub {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-left: 30px;
+  }
+  
+  .stripContainer {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .techStrip {
+    display: flex;
+    align-items: flex-start;
+    padding: 40px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    position: relative;
+    transition: all 0.5s var(--ease-soft);
+    cursor: pointer;
+  }
+  
+  .techStrip:hover {
+    background: linear-gradient(90deg, rgba(255,255,255,0.02) 0%, transparent 100%);
+    padding-left: 20px;
+  }
+  
+  .techStrip:hover .stripIcon {
+    color: #fff;
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 10px rgba(255,255,255,0.2));
+  }
+  
+  .techStrip:hover .stripNumber {
+    opacity: 0.5;
+    color: #fff;
+  }
+  
+  .techStrip:hover .stripRight {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  
+  .stripLeft {
+    flex: 0 0 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+  
+  .stripIcon {
+    color: rgba(255, 255, 255, 0.3);
+    transition: all 0.4s ease;
+  }
+  
+  .stripNumber {
+    font-size: 0.9rem;
+    font-family: "SF Mono", monospace;
+    color: rgba(255, 255, 255, 0.1);
+    transition: all 0.4s ease;
+  }
+  
+  .stripContent {
+    flex-grow: 1;
+    padding-right: 50px;
+  }
+  
+  .stripContent h4 {
+    font-size: 1.8rem;
+    margin: 0 0 12px 0;
+    color: #fff;
+    font-weight: 500;
+  }
+  
+  .stripContent p {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 850px;
+    margin-bottom: 20px;
+  }
+  
+  .stripTags {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  
+  .stripTags span {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.02);
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  
+  .stripRight {
+    flex: 0 0 50px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    color: rgba(255, 255, 255, 0.8);
+    opacity: 0; 
+    transform: translateX(-20px);
+    transition: all 0.5s ease;
+  }
+  
+  /* =========================================
+     7. SECURITY & SCALE
+     ========================================= */
+  .dualPaneSection {
+    display: flex;
+    align-items: stretch;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-top: 1px solid var(--glass-highlight);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(30px);
+    
+    border-radius: 32px;
+    margin-bottom: 180px;
+    overflow: hidden;
+  }
+  
+  .paneLeft, .paneRight {
+    flex: 1;
+    padding: 80px;
+    transition: background 0.4s;
+  }
+  
+  .paneLeft:hover, .paneRight:hover {
+    background: rgba(255, 255, 255, 0.03);
+  }
+  
+  .paneDivider {
+    width: 1px;
+    background: linear-gradient(180deg, transparent, rgba(255,255,255,0.1), transparent);
+  }
+  
+  .paneIcon {
+    color: #fff;
+    margin-bottom: 30px;
+    opacity: 0.9;
+  }
+  
+  .dualPaneSection h3 {
+    font-size: 1.8rem;
+    margin: 0 0 20px 0;
+    color: #fff;
+    font-weight: 600;
+  }
+  
+  .dualPaneSection p {
+    color: var(--text-muted);
+    line-height: 1.8;
+    max-width: 550px;
+    font-size: 1.05rem;
+  }
+  
+  /* =========================================
+     8. BUSINESS TRANSFORMATION (NODE SYSTEM)
+     ========================================= */
+  .nodeSection {
+    text-align: center;
+    margin-bottom: 200px;
+  }
+  
+  .nodeHeader {
+    margin-bottom: 100px;
+  }
+  
+  .nodeHeader h2 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+  
+  .nodeHeader p {
+    color: var(--text-muted);
+    font-size: 1.2rem;
+  }
+  
+  .nodeSystem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    max-width: 1100px;
+    margin: 0 auto 80px auto;
+    padding: 0 40px;
+  }
+  
+  .connectionLine {
+    position: absolute;
+    top: 20px; 
+    left: 80px;
+    right: 80px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.08);
+    z-index: 0;
+    overflow: hidden;
+  }
+  
+  .connectionLine::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, #fff, transparent);
+    animation: lineFlow 4s infinite ease-in-out;
+  }
+  
+  @keyframes lineFlow {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(250%); }
+  }
+  
+  .nodeItem {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    width: 200px;
+  }
+  
+  .nodeDot {
+    width: 40px;
+    height: 40px;
+    background: #050506;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+    transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .nodeDot::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    background: #fff;
+    border-radius: 50%;
+    transform: scale(0);
+    transition: transform 0.4s;
+    box-shadow: 0 0 10px rgba(255,255,255,0.8);
+  }
+  
+  .nodeItem:hover .nodeDot {
+    transform: scale(1.15);
+    border-color: #fff;
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+  }
+  
+  .nodeItem:hover .nodeDot::after {
+    transform: scale(1);
+  }
+  
+  .nodeLabel {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.4);
+    font-weight: 500;
+    transition: color 0.4s;
+  }
+  
+  .nodeItem:hover .nodeLabel {
+    color: #fff;
+  }
+  
+  .nodeFooter {
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+  }
+  
+  /* =========================================
+     9. FOOTER & CTA
+     ========================================= */
+  .footerContainer {
+    margin-top: 120px;
+  }
+  
+  .listGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-bottom: 140px;
+  }
+  
+  .listBox h3 {
+    font-size: 1.8rem;
+    margin-bottom: 40px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: inline-block;
+    color: #fff;
+  }
+  
+  .cleanList {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 30px;
+  }
+  
+  .cleanList li {
+    margin-bottom: 18px;
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.6);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+  
+  .cleanList li::before {
+    content: "—";
+    color: rgba(255, 255, 255, 0.2);
+  }
+  
+  .note {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.3);
+    font-style: italic;
+  }
+  
+  .finalCtaBox {
+    position: relative;
+    text-align: center;
+    padding: 140px 20px;
+    overflow: hidden;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    background: radial-gradient(circle at center, rgba(255,255,255,0.01) 0%, transparent 70%);
+  }
+  
+  .ctaOrb {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px;
+    height: 500px;
+    filter: blur(80px);
+    z-index: 0;
+    pointer-events: none;
+  }
+  
+  .ctaIcon {
+    position: relative;
+    z-index: 1;
+    color: rgba(255, 255, 255, 0.3);
+    margin-bottom: 40px;
+  }
+  
+  .finalCtaBox h2 {
+    position: relative;
+    z-index: 1;
+    font-size: 4rem;
+    margin: 0 0 30px 0;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.04em;
+    text-shadow: 0 0 30px rgba(255,255,255,0.1);
+  }
+  
+  .finalCtaBox p {
+    position: relative;
+    z-index: 1;
+    font-size: 1.25rem;
+    color: rgba(255, 255, 255, 0.6);
+    max-width: 700px;
+    margin: 0 auto 60px auto;
+    line-height: 1.7;
+  }
+  
+  .signature {
+    position: relative;
+    z-index: 1;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: rgba(255, 255, 255, 0.2);
+  }
+  
+  /* =========================================
+     10. RESPONSIVE BREAKPOINTS
+     ========================================= */
+  @media (max-width: 1024px) {
+    .heroHeadline { font-size: 4rem; }
+    .cardLayout { grid-template-columns: 1fr; }
+    .editorialLayout { grid-template-columns: 1fr; gap: 40px; }
+    .nodeSystem { flex-direction: column; gap: 50px; padding: 0; }
+    .connectionLine { 
+      width: 1px; 
+      height: 100%; 
+      left: 50%; 
+      top: 0; 
+      transform: translateX(-50%); 
+      background: linear-gradient(180deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0.02) 100%);
+    }
+    .connectionLine::after {
+        width: 100%;
+        height: 40%;
+        top: 0;
+        left: 0;
+        animation: lineFlowVertical 3s infinite ease-in-out;
+        background: linear-gradient(180deg, transparent, #fff, transparent);
+    }
+  }
+  
+  @keyframes lineFlowVertical {
+      0% { transform: translateY(-100%); }
+      100% { transform: translateY(250%); }
+  }
+  
+  @media (max-width: 768px) {
+    .heroContainer { padding-top: 120px; padding-bottom: 80px; }
+    .heroHeadline { font-size: 3rem; margin-bottom: 30px; }
+    .listGrid { grid-template-columns: 1fr; gap: 50px; }
+    .dualPaneSection { flex-direction: column; padding: 0; }
+    .paneLeft, .paneRight { padding: 40px; }
+    .paneDivider { width: 100%; height: 1px; margin: 0; }
+    .techStrip { flex-direction: column; gap: 20px; }
+    .stripLeft { flex-direction: row; align-items: center; width: 100%; }
+    .stripRight { display: none; }
+    .finalCtaBox h2 { font-size: 2.5rem; }
+    .glassPanel { padding: 30px; }
+  }

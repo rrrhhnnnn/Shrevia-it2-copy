@@ -1,0 +1,429 @@
+/* --- BASE WRAPPER --- */
+.footerWrapper {
+  position: relative;
+  width: 100%;
+  /* Transparent background to respect body bg */
+  background: transparent; 
+  color: #fff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  margin-top: 40px; 
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* --- SECTION 1: WATERMARK (Premium Metal Finish) --- */
+.watermarkSection {
+  position: relative;
+  width: 100%;
+  height: 20vw;
+  display: flex;
+  align-items: flex-end; 
+  justify-content: center;
+  z-index: 0;
+  padding-bottom: 0;
+  margin-bottom: -6px; /* Tucked deeper */
+  user-select: none;
+  pointer-events: none;
+}
+
+/* THE PREMIUM TEXT */
+.hugeText {
+  font-size: 19vw;
+  font-weight: 800;
+  line-height: 0.75;
+  margin: 0;
+  padding: 0;
+  
+  /* Deep Metal Gradient */
+  background: linear-gradient(180deg, #1f1f1f 0%, #0d0d0d 60%, #050505 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  
+  letter-spacing: -0.06em;
+  transform: translateY(2%); 
+  opacity: 1;
+  
+  /* Soft Glow behind text for depth */
+  filter: drop-shadow(0 -4px 20px rgba(0,0,0,0.8));
+}
+
+/* Liquid Fade Overlay */
+.blendOverlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 12%;
+  /* Perfect fade into black */
+  background: none;
+  z-index: 1;
+}
+
+/* --- SECTION 2: MAIN CONTENT (Deep Black & Glass) --- */
+.mainContent {
+  position: relative;
+  background: #000000; 
+  z-index: 10;
+  padding-bottom: 60px;
+  
+  /* Top lighting edge (Glass effect) */
+  box-shadow: 
+    0 -50px 100px rgba(0,0,0,1), /* Deep shadow blending up */
+    inset 0 1px 0 rgba(255, 255, 255, 0.08); /* Top highlight line */
+}
+
+/* The Laser/Glass Line */
+.glassSeparator {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg, 
+    transparent 0%, 
+    rgba(255,255,255,0.1) 20%, 
+    rgba(255,255,255,0.1) 80%, 
+    transparent 100%
+  );
+  opacity: 0.6;
+  margin-bottom: 60px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 30px;
+}
+
+/* Grid Layout (Preserved) */
+.gridSection {
+  display: grid;
+  grid-template-columns: 1.2fr 2fr;
+  gap: 80px;
+  margin-bottom: 80px;
+}
+
+/* --- BRAND BRANDING --- */
+.brandColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.brandHeader {
+  display: flex;
+  align-items: baseline;
+}
+
+.brandName {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.03em;
+  /* Slight gradient on text for silver look */
+  background: linear-gradient(135deg, #fff 60%, #aaa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.brandDot {
+  color: #3b82f6; /* Subtle accent color (can be white if preferred) */
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+}
+
+/* Contact Rows */
+.contactStack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contactRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  group: hover;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.contactRow:hover {
+  transform: translateX(4px);
+}
+
+.iconBox {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Glassy Button */
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  color: #888;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Glow effect inside icon box */
+.iconBox::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255,255,255,0.15), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.contactRow:hover .iconBox {
+  border-color: rgba(255,255,255,0.2);
+  color: #fff;
+  box-shadow: 0 0 15px rgba(255,255,255,0.05);
+}
+.contactRow:hover .iconBox::after {
+  opacity: 1;
+}
+
+.contactText {
+  color: #888;
+  font-size: 0.95rem;
+  transition: color 0.3s ease;
+}
+.contactRow:hover .contactText {
+  color: #fff;
+}
+
+/* --- NEWSLETTER (Frosted Glass) --- */
+.newsletterBox {
+  display: flex;
+  align-items: center;
+  /* Ultra premium glassy background */
+  background: linear-gradient(180deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%);
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+  border-radius: 12px;
+  padding: 4px;
+  padding-left: 10px;
+  max-width: 340px;
+  margin-top: 15px;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.newsletterBox:focus-within {
+  border-color: rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.06);
+  box-shadow: 0 0 20px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+.inputField {
+  background: transparent;
+  border: none;
+  color: #fff;
+  padding: 12px 8px;
+  font-size: 0.9rem;
+  width: 100%;
+  outline: none;
+}
+.inputField::placeholder { 
+  color: #555; 
+  transition: color 0.3s ease;
+}
+.newsletterBox:focus-within .inputField::placeholder {
+  color: #888;
+}
+
+.submitBtn {
+  background: #111;
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #888;
+  width: 42px;
+  height: 42px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.submitBtn:hover {
+  background: #fff;
+  color: #000;
+  border-color: #fff;
+  box-shadow: 0 0 15px rgba(255,255,255,0.2);
+}
+
+/* --- LINKS STYLING --- */
+.linksWrapper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+.colHeader {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #555;
+  margin-bottom: 24px;
+  font-weight: 600;
+}
+
+.linkList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.linkList li a {
+  text-decoration: none;
+  color: #888;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+
+.linkList li a:hover {
+  color: #fff;
+  text-shadow: 0 0 8px rgba(255,255,255,0.3);
+}
+
+/* Arrow that appears on hover/connect links */
+.linkArrow {
+  opacity: 0.5;
+  transition: transform 0.3s ease;
+}
+.linkList li a:hover .linkArrow {
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
+
+/* --- BOTTOM BAR --- */
+.bottomBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-top: 40px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.bottomLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.copyright {
+  color: #444;
+  font-size: 0.85rem;
+}
+
+/* Status Badge - Glowing LED Style */
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  border-radius: 30px;
+  /* Dark Glass Background */
+  background: rgba(10, 10, 10, 0.8);
+  border: 1px solid rgba(30, 30, 30, 1);
+  color: #666;
+  font-size: 0.8rem;
+  width: fit-content;
+  backdrop-filter: blur(4px);
+  transition: border-color 0.3s ease;
+}
+
+.statusBadge:hover {
+  border-color: rgba(50, 50, 50, 1);
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  background-color: #10b981; /* Emerald Green */
+  border-radius: 50%;
+  box-shadow: 0 0 8px #10b981;
+  position: relative;
+}
+
+/* Pulsing effect for the dot */
+.statusDot::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1px solid #10b981;
+  animation: pulseRing 2s infinite;
+}
+
+@keyframes pulseRing {
+  0% { width: 100%; height: 100%; opacity: 0.8; }
+  100% { width: 300%; height: 300%; opacity: 0; }
+}
+
+.statusText {
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* --- SOCIAL STACK --- */
+.socialStack {
+  display: flex;
+  gap: 20px;
+}
+
+.socialIcon {
+  color: #555;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid transparent;
+}
+
+.socialIcon:hover {
+  color: #fff;
+  background: rgba(255,255,255,0.05);
+  border-color: rgba(255,255,255,0.1);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+
+/* --- RESPONSIVE ADJUSTMENTS (Strict Maintenance) --- */
+@media (max-width: 900px) {
+  .gridSection {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+  .linksWrapper {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .hugeText { font-size: 20vw; }
+  .linksWrapper { grid-template-columns: 1fr; gap: 40px; }
+  .bottomBar { flex-direction: column; gap: 30px; align-items: flex-start; }
+}

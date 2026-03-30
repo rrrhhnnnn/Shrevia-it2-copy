@@ -1,0 +1,442 @@
+/* =========================================
+   1. GLOBAL RESET & UTILITIES
+   ========================================= */
+
+/* Rule #1: STRICT BACKGROUND */
+.bgGlassyClean {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(180deg, #050506 0%, #0b0b0d 60%);
+  z-index: -1;
+  overflow: hidden;
+}
+
+.pageMasterWrapper {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, sans-serif;
+  color: #fff;
+  padding-bottom: 150px;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 5;
+}
+
+/* Scrollbar */
+.pageMasterWrapper::-webkit-scrollbar { width: 6px; }
+.pageMasterWrapper::-webkit-scrollbar-track { background: transparent; }
+.pageMasterWrapper::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+
+/* Subtle Grid - Kept very faint for texture, no objects */
+.gridOverlayPattern {
+  position: fixed;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(circle at center, black 40%, transparent 90%);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.3;
+}
+
+/* =========================================
+   2. HERO SECTION
+   ========================================= */
+
+.heroSection {
+  position: relative;
+  padding-top: 160px;
+  padding-bottom: 120px;
+  z-index: 2;
+}
+
+.heroContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.heroBadgeWrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 24px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 40px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+.badgeGlow {
+  position: absolute;
+  top: 0; left: -100%; width: 50%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  transform: skewX(-20deg);
+  animation: shine 4s infinite;
+}
+
+.heroBadgeText {
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ccc;
+  font-weight: 600;
+  z-index: 2;
+}
+
+.heroTitle {
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  margin-bottom: 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.titleRowTop {
+  color: #fff;
+  text-shadow: 0 0 40px rgba(255,255,255,0.1);
+}
+
+.titleRowBottom {
+  background: linear-gradient(180deg, #fff 20%, #444 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Glass Description Box */
+.heroDescriptionBox {
+  max-width: 800px;
+  background: rgba(10, 10, 10, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(20px);
+  padding: 40px;
+  border-radius: 24px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+
+.heroDescriptionBox:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+  transform: translateY(-5px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+}
+
+.heroLeadText {
+  font-size: 1.2rem;
+  color: #d1d1d1;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.separatorGradient {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  margin-bottom: 24px;
+}
+
+/* Tech Stack Row in Hero */
+.techStackRow {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.techIconItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #888;
+  font-size: 0.9rem;
+  transition: color 0.3s;
+}
+
+.techIconItem:hover { color: #fff; }
+
+/* Animations */
+.fadeInUp { animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; transform: translateY(30px); }
+.fadeInUpDelay { animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards; opacity: 0; transform: translateY(30px); }
+.fadeInDown { animation: fadeDown 1s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; transform: translateY(-20px); }
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeDown { to { opacity: 1; transform: translateY(0); } }
+@keyframes shine { 0% { left: -100%; } 20%, 100% { left: 200%; } }
+
+/* =========================================
+   3. DEFINITION SECTION (HUD)
+   ========================================= */
+
+.definitionSection { padding: 100px 0; }
+.sectionHeaderCentered { text-align: center; margin-bottom: 60px; }
+.sectionTitle { font-size: 2.8rem; color: #fff; margin-bottom: 10px; }
+.sectionSubtitle { color: #666; font-size: 1.1rem; }
+
+.hudGrid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 24px;
+}
+
+.hudMainBox {
+  background: linear-gradient(145deg, rgba(20, 20, 22, 0.8), rgba(5, 5, 5, 0.9));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: 40px;
+  display: flex;
+  align-items: center;
+  box-shadow: inset 0 0 60px rgba(0,0,0,0.5);
+}
+
+.hudHeader { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; }
+.hudHeader h3 { font-size: 1.8rem; color: #fff; margin: 0; }
+.accentIcon { color: #fff; opacity: 0.8; }
+
+.hudContent p { font-size: 1.1rem; color: #bbb; line-height: 1.6; margin-bottom: 30px; }
+
+/* CODE VISUAL */
+.codeSnippetVisual {
+  background: #000;
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid rgba(255,255,255,0.1);
+  font-family: 'Fira Code', monospace;
+  font-size: 0.9rem;
+}
+.codeLine { margin-bottom: 6px; color: #888; }
+.codeKeyword { color: #c678dd; }
+.codeVar { color: #e5c07b; }
+.codeFunc { color: #61afef; }
+.codeComment { color: #5c6370; font-style: italic; }
+
+.hudModules { display: grid; gap: 16px; }
+
+.moduleCard {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  transition: all 0.3s ease;
+}
+.moduleCard:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.15);
+  transform: translateX(5px);
+}
+.moduleIcon { color: #fff; opacity: 0.7; margin-top: 4px; }
+.moduleText { display: flex; flex-direction: column; }
+.moduleText strong { color: #fff; font-size: 1.1rem; margin-bottom: 4px; }
+.moduleText span { color: #666; font-size: 0.9rem; }
+
+/* =========================================
+   4. BENTO GRID (Why Shrevia)
+   ========================================= */
+
+.whySection { padding: 120px 0; }
+.sectionTitleLeft { font-size: 3rem; margin-bottom: 50px; color: #fff; }
+
+.bentoGridWrapper {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 24px;
+}
+
+.bentoRightStack { display: flex; flex-direction: column; gap: 24px; }
+
+.bentoCard {
+  background: linear-gradient(160deg, rgba(25, 25, 28, 0.6) 0%, rgba(5, 5, 5, 0.8) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: 36px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  backdrop-filter: blur(10px);
+}
+
+.bentoCard:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+}
+
+/* LARGE CARD - FILLED */
+.cardLarge {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 450px;
+}
+
+.cardHeader { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; position: relative; z-index: 2; }
+.cardHeader h3 { font-size: 2rem; margin: 0; color: #fff; }
+.cardIconMain { color: #fff; }
+
+.largeCardText { color: #aaa; line-height: 1.6; font-size: 1.1rem; max-width: 90%; position: relative; z-index: 2; margin-bottom: 30px; }
+
+/* GRAPH VISUAL */
+.cardVisualGraph {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  height: 120px;
+  width: 100%;
+  margin-bottom: 30px;
+  padding: 0 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  position: relative;
+}
+.graphBar {
+  flex: 1;
+  background: linear-gradient(0deg, rgba(255,255,255,0.05), rgba(255,255,255,0.3));
+  border-radius: 4px 4px 0 0;
+  transition: height 1s ease;
+}
+.graphLabel {
+  position: absolute;
+  bottom: -25px;
+  right: 0;
+  font-size: 0.8rem;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.techTagRow { display: flex; gap: 10px; z-index: 2; }
+.techTag {
+  font-size: 0.85rem;
+  background: rgba(255,255,255,0.05);
+  padding: 6px 14px;
+  border-radius: 6px;
+  color: #ccc;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* SMALL CARDS */
+.bentoCard h3 { font-size: 1.5rem; margin-bottom: 10px; color: #fff; }
+.bentoCard p { color: #888; font-size: 1rem; line-height: 1.5; }
+.cardIconSmall { color: #fff; margin-bottom: 15px; opacity: 0.8; }
+
+/* =========================================
+   6. SERVICES
+   ========================================= */
+
+.servicesSection { padding: 120px 0; }
+.sectionHeaderWithLine { display: flex; align-items: center; gap: 30px; margin-bottom: 60px; }
+.sectionHeaderWithLine h2 { font-size: 2.5rem; margin: 0; color: #fff; }
+.headerLine { width: 100%; height: 1px; background: rgba(255,255,255,0.1); }
+
+.serviceRow {
+  display: flex;
+  gap: 60px;
+  padding: 50px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  transition: all 0.3s;
+}
+.serviceRow:hover { background: rgba(255,255,255,0.01); padding-left: 20px; }
+
+.serviceNumber { font-size: 1.2rem; font-family: monospace; color: #444; padding-top: 8px; }
+.serviceContent { flex: 1; }
+.serviceTitleRow { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
+.serviceTitleRow svg { color: #fff; opacity: 0.7; }
+.serviceTitle { font-size: 1.8rem; color: #fff; margin: 0; }
+
+.serviceDesc { color: #bbb; font-size: 1.1rem; line-height: 1.6; margin-bottom: 24px; max-width: 800px; }
+
+.serviceList { display: flex; flex-wrap: wrap; gap: 20px; padding: 0; list-style: none; }
+.serviceList li {
+  color: #888;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+}
+.serviceList li svg { color: #555; }
+
+/* =========================================
+   7. PROCESS & CTA
+   ========================================= */
+
+.processSection { padding: 120px 0; }
+.processStepsWrapper { display: flex; justify-content: space-between; position: relative; margin-top: 80px; }
+.processLine { position: absolute; top: 10px; width: 100%; height: 1px; background: rgba(255,255,255,0.1); z-index: 0; }
+
+.stepItem { position: relative; z-index: 1; text-align: center; width: 150px; }
+.stepDotGlow {
+  width: 20px; height: 20px; background: #000;
+  border: 2px solid #333; border-radius: 50%; margin: 0 auto 20px;
+  transition: all 0.3s ease;
+}
+.stepItem:hover .stepDotGlow { border-color: #fff; box-shadow: 0 0 20px rgba(255,255,255,0.5); transform: scale(1.2); }
+.stepText h5 { color: #fff; margin-bottom: 6px; font-size: 1.1rem; }
+.stepText p { color: #555; font-size: 0.9rem; }
+
+/* CTA */
+.ctaSection { padding-bottom: 100px; margin-top: 50px; }
+.ctaCard {
+  background: radial-gradient(circle at top, #111 0%, #000 100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 30px;
+  padding: 80px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+}
+.ctaCardGlowEffect {
+  position: absolute; top: -50%; left: 50%; transform: translate(-50%);
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(255,255,255,0.05), transparent 70%);
+  filter: blur(100px); pointer-events: none;
+}
+.ctaTitle { font-size: 3rem; color: #fff; margin-bottom: 24px; position: relative; z-index: 2; }
+.ctaText { color: #999; font-size: 1.2rem; max-width: 600px; margin: 0 auto 50px; position: relative; z-index: 2; }
+
+.ctaButton {
+  background: #fff; color: #000;
+  border: none; padding: 16px 40px; border-radius: 100px;
+  font-size: 1rem; font-weight: 700; cursor: pointer;
+  position: relative; overflow: hidden; transition: all 0.3s ease; z-index: 2;
+  margin-bottom: 30px;
+}
+.ctaButton:hover { transform: scale(1.05); box-shadow: 0 0 30px rgba(255,255,255,0.3); }
+
+.ctaSmallText { color: #444; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; }
+
+/* =========================================
+   8. RESPONSIVE
+   ========================================= */
+
+@media (max-width: 1024px) {
+  .heroTitle { font-size: 4rem; }
+  .bentoGridWrapper { grid-template-columns: 1fr; }
+  .hudGrid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .heroTitle { font-size: 3rem; }
+  .sectionTitleLeft { font-size: 2.2rem; text-align: center; }
+  .serviceRow { flex-direction: column; gap: 20px; text-align: left; }
+  .processStepsWrapper { flex-direction: column; gap: 40px; align-items: center; }
+  .processLine { display: none; }
+  .stepItem { display: flex; flex-direction: column; width: 100%; align-items: center; }
+}

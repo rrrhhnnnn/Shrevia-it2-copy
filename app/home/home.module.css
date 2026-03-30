@@ -1,0 +1,1376 @@
+/* ... (Global & Noise Styles same as before) ... */
+.homeWrapper {
+    width: 100%;
+    overflow-x: hidden;
+    position: relative;
+    background: linear-gradient(180deg, #050506 0%, #0b0b0d 60%);
+    color: #fff;
+}
+
+.noiseOverlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+    opacity: 0.05;
+    pointer-events: none;
+    z-index: 50;
+}
+
+/* --- 2. HERO SECTION --- */
+.heroSection {
+    min-height: 75vh; /* Increased height for breathing room */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 132px 24px 40px; /* Adjusted padding */
+    position: relative;
+    z-index: 1;
+}
+
+.auroraBg {
+    position: absolute;
+    top: -20%; left: 50%; transform: translateX(-50%);
+    width: 1200px; height: 600px;
+    z-index: -1; opacity: 0.15;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+    filter: blur(100px);
+    pointer-events: none;
+}
+
+.heroGlow {
+    position: absolute;
+    top: 20%; left: -10%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
+    filter: blur(120px);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.heroContainer {
+    max-width: 1000px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 32px;
+}
+
+.heroContent {
+    text-align: center;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Increased Text Size significantly */
+.heroTitle {
+    font-size: clamp(3.2rem, 6vw, 5rem); /* HUGE TEXT */
+    font-weight: 800;
+    line-height: 1.05;
+    margin-bottom: 32px;
+    letter-spacing: -2px;
+    color: #ffffff;
+    background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 80px rgba(255, 255, 255, 0.1);
+}
+
+.heroSubtitle {
+    font-size: 1.35rem; /* Slightly larger */
+    color: #94a3b8;
+    max-width: 600px;
+    line-height: 1.6;
+    margin-bottom: 36px;
+    font-weight: 400;
+}
+
+.heroModelSpace {
+    position: relative;
+    height: 480px; /* Taller model space */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0px ; 
+    border-radius: 32px;
+}
+
+.modelPlaceholderText {
+    color: rgba(255,255,255,0.2);
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+.btnGroup {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-bottom: 40px;
+}
+
+.primaryBtn {
+    padding: 18px 48px; /* Larger buttons */
+    border-radius: 100px;
+    background: #fff;
+    color: #000;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+}
+.primaryBtn:hover { transform: translateX(5px); box-shadow: 0 0 50px rgba(255, 255, 255, 0.3); }
+
+.secondaryBtn {
+    padding: 18px 48px;
+    border-radius: 100px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+    font-weight: 500;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.secondaryBtn:hover { background: rgba(255,255,255,0.05); border-color: #fff; }
+
+/* --- 3. MARQUEE (Shifted Down & Improved) --- */
+.marqueeSection {
+    padding: 24px 0;
+    position: relative;
+    /* Added significant margin-top to push it down from Hero */
+    margin-top: 0px; 
+    margin-bottom: 60px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255, 255, 255, 0.01);
+    backdrop-filter: blur(5px);
+    z-index: 2;
+}
+
+.marqueeTrack {
+    display: flex;
+    gap: 48px; /* Reduced gap slightly to fit more items visually */
+    width: max-content;
+    animation: scroll 60s linear infinite; /* Slower scroll for more items */
+    align-items: center;
+}
+
+.marqueeItem {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    font-size: 1rem;
+    color: #cbd5e1;
+    transition: all 0.3s ease;
+    opacity: 0.7; 
+}
+
+.marqueeItem:hover {
+    opacity: 1;
+    transform: scale(1.05);
+    text-shadow: 0 0 20px rgba(255,255,255,0.2);
+}
+
+@keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+
+
+
+/* --- 4. BENTO GRID --- */
+.gridSection {
+    max-width: 1200px; /* Thoda wide kiya taaki 4 columns tight na lagen */
+    margin: 0 auto;
+    padding: 75 26px 80px;
+    position: relative;
+    z-index: 5;
+}
+
+.sectionHeader {
+    text-align: left;
+    margin-bottom: 32px;
+    padding-left: 4px;
+}
+
+.sectionTag {
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sectionTag::before {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.sectionTitle {
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -2px;
+    line-height: 1.1;
+}
+
+/* --- THE UNIQUE ASYMMETRIC GRID --- */
+.bentoGrid {
+    display: grid;
+    /* 4 Columns Logic: 
+       Col 1: Tall Left
+       Col 2 & 3: Middle Stack (Wide top, split bottom)
+       Col 4: Tall Right 
+    */
+    grid-template-columns: repeat(4, 1fr);
+    /* Fixed row height ensures perfect alignment */
+    grid-template-rows: repeat(2, 240px); 
+    gap: 14px;
+}
+
+/* Base Card Styling */
+.glassCard {
+    position: relative;
+    border-radius: 28px;
+    overflow: hidden;
+    background: #0b0b0d;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+/* Image Layer */
+.cardImageBg {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0.6;
+    transition: transform 0.8s ease, opacity 0.5s ease;
+    filter: grayscale(100%) contrast(1.1) brightness(0.8);
+    background-size: cover;
+    background-position: center;
+}
+
+/* Hover Physics */
+.glassCard:hover {
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: translateY(-4px);
+    box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.6);
+    z-index: 10; /* Hover pe upar aa jaye */
+}
+
+.glassCard:hover .cardImageBg {
+    transform: scale(1.1); /* Slow cinematic zoom */
+    opacity: 0.3; /* Text padhne ke liye image dim ho jayegi */
+}
+
+/* Text Overlay (Gradient to make text readable) */
+.cardOverlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom, 
+        rgba(0,0,0,0) 20%, 
+        rgba(0,0,0,0.6) 60%,
+        rgba(0,0,0,0.95) 100%
+    );
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Content Area */
+.cardContent {
+    position: relative;
+    z-index: 3;
+    padding: 20px;
+    width: 100%;
+}
+
+.cardBadge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    padding: 8px 14px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 100px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.9);
+    z-index: 4;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.cardTitle {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 6px;
+    letter-spacing: -0.5px;
+}
+
+.cardDesc {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.5;
+    font-weight: 400;
+    max-width: 95%;
+}
+
+/* --- GRID SPANS (The Layout Magic) --- */
+/* Left & Right Tall Cards */
+.tallCard {
+    grid-row: span 2; /* Height = 2 rows */
+}
+
+/* Middle Wide Card */
+.wideCard {
+    grid-column: span 2; /* Width = 2 cols */
+}
+
+/* Small Cards (Standard) */
+.standardCard {
+    grid-column: span 1;
+}
+
+/* Mobile Responsive */
+@media (max-width: 1024px) {
+    .bentoGrid { 
+        grid-template-columns: 1fr; 
+        grid-template-rows: auto;
+        gap: 24px;
+    }
+    .tallCard, .wideCard, .standardCard {
+        grid-column: auto;
+        grid-row: auto;
+        min-height: 350px; /* Sab cards barabar height ke ho jayenge mobile pe */
+    }
+    .sectionTitle { font-size: 2.8rem; }
+}
+
+
+
+
+
+
+/* =========================================
+   1. CORE THEME & VARIABLES
+   ========================================= */
+
+
+.codeSection {
+  /* --- PREMIUM PALETTE --- */
+  --bg-deep: #050506; 
+  --glass-surface: rgba(12, 12, 14, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-highlight: rgba(255, 255, 255, 0.15);
+  
+  /* --- ACCENTS --- */
+  --neon-blue: #3b82f6;
+  --neon-purple: #8b5cf6;
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1aa;
+  
+  /* --- SHADOWS (Cleaned up - No Blue) --- */
+  --shadow-dock: 
+    0 20px 40px -10px rgba(0,0,0,0.8),
+    inset 0 1px 0 0 rgba(255,255,255,0.1);
+    
+  --shadow-window: 
+    0 40px 80px -20px rgba(0,0,0,0.95), /* Deep black shadow */
+    0 0 0 1px rgba(255,255,255,0.05), /* Subtle border ring */
+    inset 0 1px 0 0 rgba(255,255,255,0.1); /* Top lip highlight */
+    
+  position: relative;
+  /* UPDATED: Increased top padding to push content down (Icon fix) */
+  padding: 0px 20px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+  
+  isolation: isolate;
+}
+
+/* --- THE AMBIENT GLOW BEHIND THE EDITOR --- */
+.codeGlow {
+  display: none;
+}
+
+/* Elegant Connector Line from Top */
+.codeSection::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 0;          /* line fully disabled */
+  background: none;   /* extra safety */
+  transform: translateX(-50%);
+  opacity: 0;         /* extra safety */
+  pointer-events: none;
+}
+
+/* =========================================
+   2. HERO ICON & HEADERS
+   ========================================= */
+
+/* The Center Jewel Icon */
+.centerIconWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  
+  /* Deep Matte Finish */
+  background: linear-gradient(180deg, #18181b 0%, #09090b 100%);
+  
+  /* Complex Bordering for 3D effect */
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  
+  /* Glows */
+  box-shadow: 
+    0 20px 40px -10px rgba(0,0,0,0.8),
+    inset 0 0 20px rgba(0,0,0,1),
+    0 0 0 1px rgba(0,0,0,1);
+    
+  /* MARGIN RESET: Padding handles position now */
+  margin: 0 auto 01px; 
+  position: relative;
+  z-index: 2;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.centerIconWrapper:hover {
+  transform: scale(1.05) translateY(-5px);
+  box-shadow: 
+    0 30px 60px -12px rgba(0,0,0,0.9),
+    inset 0 0 20px rgba(0,0,0,1);
+  border-color: rgba(255,255,255,0.4);
+}
+
+/* Text Typography */
+.codeHeader {
+  margin-bottom: 50px;
+  max-width: 800px;
+  position: relative;
+  z-index: 2;
+}
+
+.codeTitle {
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 14px;
+  color: #fff;
+  line-height: 1.1;
+  
+  /* Subtle Metallic Gradient Text */
+  background: linear-gradient(180deg, #fff 20%, #71717a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  
+  text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.codeSubtitle {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  line-height: 1.45;
+  font-weight: 400;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   3. THE GLASS DOCK (Interactive)
+   ========================================= */
+.glassDock {
+  display: inline-flex;
+  gap: 12px;
+  padding: 12px 24px;
+  margin-bottom: 22px;
+  
+  /* Frosty Glass Material */
+  background: rgba(10, 10, 10, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  
+  /* Borders & Radius */
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 100px;
+  
+  box-shadow: 
+    0 20px 40px -10px rgba(0,0,0,0.5),
+    inset 0 1px 0 0 rgba(255,255,255,0.05);
+    
+  position: relative;
+  z-index: 10;
+  transition: all 0.3s ease;
+}
+
+.glassDock:hover {
+  background: rgba(20, 20, 20, 0.8);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 30px 60px -15px rgba(0,0,0,0.7);
+}
+
+/* Tech Icons in Dock */
+.techIconItem {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  
+  color: #71717a; /* Muted default */
+  background: transparent;
+  border: 1px solid transparent;
+  
+  cursor: pointer;
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Hover State for Icons */
+.techIconItem:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  transform: translateY(-5px) scale(1.1); /* Subtle jump */
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+/* Tooltip/Indicator dot on hover */
+.techIconItem::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  width: 4px;
+  height: 4px;
+  background: #fff;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.techIconItem:hover::after {
+  opacity: 1;
+}
+
+/* =========================================
+   4. THE MASSIVE CODE WINDOW (The Hero)
+   ========================================= */
+.codeWindow {
+  width: 77%;
+  max-width: 1200px;
+  height: 560px;
+  margin: 0 auto;
+  border-radius: 18px;
+  
+  /* --- UPDATED: DECENT DARK BACKGROUND --- */
+  /* Nearly opaque black for better readability and decent look */
+  background: rgba(5, 5, 5, 0.95); 
+  
+  /* Reduced blur for cleaner look */
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  
+  /* Subtle Borders */
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(255,255,255,0.12); /* Slightly brighter top */
+  
+  /* UPDATED SHADOW: No Blue, Pure clean depth */
+  box-shadow: var(--shadow-window);
+  
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  z-index: 5;
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.codeWindow:hover {
+  border-color: rgba(255,255,255,0.12);
+  transform: translateY(-4px);
+  /* Clean shadow on hover, no color tint */
+  box-shadow: 
+    0 30px 60px -10px rgba(0,0,0,1),
+    inset 0 1px 0 0 rgba(255,255,255,0.15);
+}
+
+/* --- Window Header (Traffic Lights & Tabs) --- */
+.windowHeader {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  
+  /* Separator Line */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.01);
+  position: relative;
+}
+
+/* Traffic Lights (Mac Style but Dark Mode) */
+.windowControls {
+  display: flex;
+  gap: 10px;
+}
+
+.controlDot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  opacity: 0.9;
+  position: relative;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.3);
+}
+/* Adding glare to dots */
+.controlDot::after {
+  content: '';
+  position: absolute;
+  top: 2px; left: 3px;
+  width: 4px; height: 2px;
+  background: rgba(255,255,255,0.6);
+  border-radius: 2px;
+}
+
+.red { background-color: #ff5f56; border: 1px solid rgba(0,0,0,0.1); }
+.yellow { background-color: #ffbd2e; border: 1px solid rgba(0,0,0,0.1); }
+.green { background-color: #27c93f; border: 1px solid rgba(0,0,0,0.1); }
+
+/* --- TABS (Segmented Control Style) --- */
+.languageTabs {
+  display: flex;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 5px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.tabBtn {
+  background: transparent;
+  border: none;
+  color: #71717a;
+  padding: 8px 20px;
+  font-size: 0.9rem;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  position: relative;
+}
+
+.tabBtn:hover {
+  color: #d4d4d8;
+  background: rgba(255,255,255,0.03);
+}
+
+/* Active Tab - The "Light" Switch */
+.activeTab {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255,255,255,0.05);
+  box-shadow: 
+    0 4px 12px rgba(0,0,0,0.3),
+    inset 0 1px 0 rgba(255,255,255,0.1);
+  font-weight: 600;
+  text-shadow: 0 0 10px rgba(255,255,255,0.2);
+}
+
+/* =========================================
+   5. EDITOR BODY & SYNTAX HIGHLIGHTING
+   ========================================= */
+.editorBody {
+  flex: 1;
+  padding: 28px 32px;
+  overflow-y: auto;
+  text-align: left;
+  position: relative;
+  
+  /* Monospace Font for Code */
+  font-family: 'Fira Code', 'Consolas', monospace;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #a1a1aa;
+  
+  /* Clean dark background, no distractions */
+  background: transparent;
+}
+
+/* Custom Scrollbar */
+.editorBody::-webkit-scrollbar {
+  width: 12px;
+}
+.editorBody::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.2);
+  border-left: 1px solid rgba(255,255,255,0.03);
+}
+.editorBody::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  border: 3px solid rgba(0,0,0,0); /* Padding hack */
+  background-clip: padding-box;
+  transition: background 0.3s;
+}
+.editorBody::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Code Block wrapper */
+.editorBody code {
+  display: block;
+  white-space: pre;
+  tab-size: 2;
+  /* Removed glow for cleaner reading */
+  text-shadow: none;
+}
+
+/* --- SYNTAX HIGHLIGHTING (Clean & Decent) --- */
+.kw { color: #c678dd; font-style: italic; } 
+.fn { color: #61afef; } 
+.str { color: #98c379; } 
+.var { color: #e5c07b; } 
+.tag { color: #e06c75; font-weight: 600; } 
+.attr { color: #d19a66; } 
+.cmt { color: #5c6370; font-style: italic; } 
+.num { color: #d19a66; } 
+.op { color: #56b6c2; } 
+.punc { color: #abb2bf; }
+
+/* Selection Style */
+.editorBody ::selection {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+/* =========================================
+   6. RESPONSIVE ADJUSTMENTS
+   ========================================= */
+@media (max-width: 1024px) {
+  .codeSection {
+    padding: 150px 20px 100px;
+  }
+  
+  .codeTitle {
+    font-size: 3rem;
+  }
+  
+  .codeWindow {
+    height: 600px;
+  }
+  
+  .glassDock {
+    padding: 12px 24px;
+    gap: 12px;
+  }
+  
+  .techIconItem {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (max-width: 768px) {
+  .codeTitle {
+    font-size: 2.5rem;
+  }
+  
+  .windowHeader {
+    padding: 0 16px;
+    height: 60px;
+  }
+  
+  /* Hide Window Controls on tiny screens if needed */
+  .windowControls {
+    display: none;
+  }
+  
+  .editorBody {
+    padding: 24px;
+    font-size: 13px;
+  }
+  
+  .languageTabs {
+    width: 100%;
+    justify-content: space-between;
+  }
+  
+  .tabBtn {
+    flex: 1;
+    padding: 6px 14px;
+    font-size: 0.8rem;
+  }
+}
+
+
+
+
+
+
+
+/* =========================================
+   9. GEOMETRY ENGINE (LOCKED & PRESERVED)
+   ========================================= */
+
+/* =========================================
+   9. GEOMETRY ENGINE (LOCKED & PRESERVED)
+   ========================================= */
+
+/* =========================================
+   1. CORE ENVIRONMENT & RESET
+   ========================================= */
+ 
+
+/* --- USER PROVIDED BACKGROUND (LOCKED) --- */
+.bgGlassyClean {
+  min-height: 90vh;
+  margin-top: 75;
+  position: relative;
+  inset: 0;
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+  color: #fff;
+}
+
+/* --- PREMIUEM THEME ENGINE --- */
+.uiLayout {
+  /* GEOMETRY (DO NOT TOUCH) */
+  --geometry-gap: 8px;
+  --cut-size: 109px;
+  --stitch-fix: 4px;
+  --hairline: 1.5px;
+  
+  /* PALETTE: WHITE NEON & DEEP BLACK */
+  --void-black: #050505;
+  --glass-panel: rgba(20, 20, 22, 0.65);
+  
+  /* BORDERS & GLOWS */
+  --border-dim: rgba(255, 255, 255, 0.1);
+  --border-bright: rgba(255, 255, 255, 0.4);
+  
+  /* THE GLOW COLORS */
+  --glow-white: rgba(255, 255, 255, 0.8);
+  --glow-ambient: rgba(255, 255, 255, 0.1);
+  --glow-accent: rgba(200, 230, 255, 0.6); /* Subtle blue tint for depth */
+
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* =========================================
+   2. ATMOSPHERICS (Background Effects)
+   ========================================= */
+
+
+.ambientGlow {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 800px; height: 800px;
+  background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* =========================================
+   3. HEADER HUD Styling
+   ========================================= */
+.headerBlock {
+  margin-top: 3vh;
+  text-align: center;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.sysStatus {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: #a1a1aa;
+  letter-spacing: 0.25em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 6px 12px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.blinkIcon {
+  color: #22c55e; /* Green Status */
+  animation: pulseStatus 2s infinite;
+}
+
+.mainHeading {
+  font-size: 2.2rem;     /* Bigger text */
+  letter-spacing: 0.2em; /* Less spacing */
+  font-weight: 800;
+  color: #fff;
+  text-shadow: none;     /* No glow */
+  margin: 0;
+}
+
+.headerLine {
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #fff, transparent);
+  opacity: 0.5;
+}
+
+/* =========================================
+   4. LAYOUT GRID (Locked Geometry)
+   ========================================= */
+.automationWrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.layoutGrid {
+  display: grid;
+  grid-template-rows: 110px 1fr 110px;
+  grid-template-columns: 110px 1fr 110px;
+  gap: var(--geometry-gap);
+  width: 100vw;
+  max-width: 3000px;
+  height: 100vh;
+  box-sizing: border-box;
+}
+
+/* =========================================
+   5. CONTROL PANELS (THE BUTTONS)
+   ========================================= */
+.controlPanel {
+  /* Material */
+  background: var(--glass-panel);
+  backdrop-filter: blur(25px) saturate(120%);
+  -webkit-backdrop-filter: blur(25px) saturate(120%);
+  
+  /* Borders */
+  border: 1px solid var(--border-dim);
+  /* Top edge shine */
+  box-shadow: 
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+    0 10px 30px -10px rgba(0,0,0,0.8);
+
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  z-index: 1;
+}
+
+/* --- THE GLOW UP (Hover State) --- */
+.controlPanel:hover {
+  background: rgba(30, 30, 35, 0.85);
+  border-color: var(--border-bright);
+  /* STRONG WHITE GLOW */
+  box-shadow: 
+    0 0 25px rgba(255, 255, 255, 0.15),
+    inset 0 0 20px rgba(255, 255, 255, 0.05);
+  transform: translateY(-1px);
+  z-index: 20;
+}
+
+/* Active Border Animation Layer */
+.activeBorderOverlay {
+  position: absolute;
+  inset: 0;
+  border: 1px solid transparent;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  transition: all 0.4s ease;
+}
+
+.controlPanel:hover .activeBorderOverlay {
+  background: linear-gradient(135deg, rgba(255,255,255,0) 20%, rgba(255,255,255,0.8) 50%, rgba(255,255,255,0) 80%);
+}
+
+/* =========================================
+   6. PREMIUM ICON WELL (Structure)
+   ========================================= */
+.panelInner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* The "Well" or "Socket" for the icon */
+.premiumIconWell {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  
+  /* Dark Glassy Background inside button */
+  background: linear-gradient(145deg, rgba(0,0,0,0.8), rgba(20,20,20,0.5));
+  border: 1px solid rgba(255,255,255,0.08);
+  
+  /* Inner Glows to catch light */
+  box-shadow: 
+    inset 0 0 15px rgba(0,0,0,1),
+    0 5px 15px rgba(0,0,0,0.5);
+    
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.4s ease;
+}
+
+/* Hover State for the Well */
+.controlPanel:hover .premiumIconWell {
+  background: linear-gradient(145deg, #111, #000);
+  border-color: rgba(255,255,255,0.3);
+  box-shadow: 
+    0 0 20px rgba(255, 255, 255, 0.2), /* Outer Glow */
+    inset 0 0 10px rgba(255, 255, 255, 0.1); /* Inner Light */
+  transform: scale(1.05);
+}
+
+/* --- THE ICONS (WHITE & GLOWING) --- */
+.iconHolo {
+  /* Default State: Visible White-Grey */
+  color: #d1d5db; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.8));
+}
+
+.iconHolo svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Active/Hover Icon State */
+.controlPanel:hover .iconHolo {
+  color: #ffffff; /* PURE WHITE */
+  /* NEON BLOOM EFFECT */
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.8));
+  transform: scale(1.1);
+}
+
+/* =========================================
+   7. CENTER CONSOLE (SCREEN)
+   ========================================= */
+.centerConsole {
+  grid-row: 2 / 3;
+  grid-column: 2 / 3;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+  padding: 10px;
+}
+
+/* The Physical Screen Frame */
+.consoleScreen {
+  width: 100%;
+  height: 100%;
+  /* Deep Black Screen */
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  /* Outer rim light */
+  box-shadow: 0 0 0 1px rgba(0,0,0,1), 0 20px 50px rgba(0,0,0,0.8);
+}
+
+/* Screen Header Bar */
+.screenHeader {
+  height: 40px;
+  background: rgba(20, 20, 20, 0.9);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 18px;
+  z-index: 10;
+}
+
+.screenTab {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.screenIcons {
+  display: flex;
+  gap: 12px;
+  color: #666;
+}
+
+/* Main Content Wrapper */
+.screenContent {
+  flex: 1;
+  padding: 28px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* --- SCREEN ELEMENTS (WHITE THEME) --- */
+
+/* 1. Background Ghost Icon */
+.largeIconGhost {
+  position: absolute;
+  top: 50%; right: 40px;
+  transform: translateY(-50%) rotate(-10deg);
+  opacity: 0.035; /* Subtle */
+  color: #fff;
+  pointer-events: none;
+  z-index: 0;
+}
+.largeIconGhost svg { width: 260px; height: 260px; }
+
+/* 2. Main Title */
+.titleWrapper {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.titleIcon {
+  color: #fff;
+  filter: drop-shadow(0 0 10px rgba(255,255,255,0.6));
+}
+.titleIcon svg { width: 40px; height: 40px; }
+
+.screenTitle {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #fff;
+  margin: 0;
+  line-height: 1;
+  text-shadow: 0 0 20px rgba(255,255,255,0.3); /* Glowing Text */
+  animation: slideIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* 3. Separator Line */
+.separator {
+  width: 100%;
+  height: 1px;
+  background: rgba(255,255,255,0.1);
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.separatorLoad {
+  position: absolute;
+  top: 0; left: 0; width: 30%; height: 100%;
+  background: #fff;
+  box-shadow: 0 0 10px #fff;
+  animation: loadLine 2s ease-in-out infinite;
+}
+
+/* 4. Description */
+.screenDesc {
+  font-size: 1rem;
+  color: #d4d4d8; /* Light Grey */
+  line-height: 1.6;
+  max-width: 550px;
+  margin: 0 0 28px 0;
+  animation: fadeIn 0.8s ease forwards 0.2s;
+  opacity: 0;
+}
+
+/* 5. Metrics Bars */
+.dataMetrics {
+  display: flex;
+  gap: 40px;
+  width: 100%;
+  max-width: 400px;
+  animation: fadeIn 0.8s ease forwards 0.3s;
+  opacity: 0;
+}
+
+.metric { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+
+.label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: #888;
+  text-transform: uppercase;
+}
+
+.barContainer {
+  width: 100%;
+  height: 4px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 2px;
+}
+
+.barFill {
+  height: 100%;
+  background: #fff; /* White Bar */
+  box-shadow: 0 0 10px rgba(255,255,255,0.8); /* Glowing Bar */
+}
+
+/* 6. Corner Screen Icon */
+.cornerScreenIcon {
+  position: absolute;
+  top: 60px; right: 40px;
+  color: #fff;
+  opacity: 0.8;
+  filter: drop-shadow(0 0 15px rgba(255,255,255,0.3));
+  animation: floatIcon 6s ease-in-out infinite;
+}
+.cornerScreenIcon svg { width: 80px; height: 80px; stroke-width: 1; }
+
+/* Grid Overlay & Scanline */
+.screenGrid {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.2;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.scanLine {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 5px;
+  background: rgba(255,255,255,0.1);
+  opacity: 0.1;
+  animation: scan 4s linear infinite;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* FORCE COMPACT AUTOMATION SECTION */
+.compactAutomation {
+  transform: scale(0.78);
+  transform-origin: top center;
+}
+
+/* =========================================
+   8. ANIMATION KEYFRAMES
+   ========================================= */
+@keyframes pulseStatus {
+  0%, 100% { opacity: 1; text-shadow: 0 0 10px #22c55e; }
+  50% { opacity: 0.5; text-shadow: none; }
+}
+
+@keyframes loadLine {
+  0% { left: -30%; }
+  100% { left: 130%; }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatIcon {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes scan {
+  0% { top: -10%; }
+  100% { top: 110%; }
+}
+
+/* =========================================
+   9. GEOMETRY ENGINE (LOCKED & PRESERVED)
+   ========================================= */
+
+/* TOP ROW */
+.topRow { grid-column: 2 / 3; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--geometry-gap); }
+.topRow > button:first-child { width: calc(100% + var(--cut-size) + var(--stitch-fix)); margin-left: calc((var(--cut-size) + var(--stitch-fix)) * -1); clip-path: polygon(0 0, 100% 0, 100% 100%, calc(var(--cut-size) + var(--hairline)) 100%); border-left: 1px solid rgba(255,255,255,0.15); }
+.topRow > button:last-child { width: calc(100% + var(--cut-size) + var(--stitch-fix)); margin-right: calc((var(--cut-size) + var(--stitch-fix)) * -1); clip-path: polygon(0 0, 100% 0, calc(100% - (var(--cut-size) + var(--hairline))) 100%, 0 100%); border-right: 1px solid rgba(255,255,255,0.15); }
+
+/* BOTTOM ROW */
+.bottomRow { grid-column: 2 / 3; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--geometry-gap); }
+.bottomRow > button:first-child { width: calc(100% + var(--cut-size) + var(--stitch-fix)); margin-left: calc((var(--cut-size) + var(--stitch-fix)) * -1); clip-path: polygon(calc(var(--cut-size) + var(--hairline)) 0, 100% 0, 100% 100%, 0 100%); border-left: 1px solid rgba(255,255,255,0.15); }
+.bottomRow > button:last-child { width: calc(100% + var(--cut-size) + var(--stitch-fix)); margin-right: calc((var(--cut-size) + var(--stitch-fix)) * -1); clip-path: polygon(0 0, calc(100% - (var(--cut-size) + var(--hairline))) 0, 100% 100%, 0 100%); border-right: 1px solid rgba(255,255,255,0.15); }
+
+/* LEFT COL */
+.leftCol { grid-row: 2 / 3; grid-column: 1 / 2; display: grid; grid-template-rows: 1fr 1fr; gap: var(--geometry-gap); }
+.leftCol > button:first-child { height: calc(100% + var(--cut-size) + var(--stitch-fix)); margin-top: calc((var(--cut-size) + var(--stitch-fix)) * -1); clip-path: polygon(0 0, 100% calc(var(--cut-size) + var(--hairline)), 100% 100%, 0 100%); border-top: 1px solid rgba(255,255,255,0.15); }
+.leftCol > button:last-child { height: calc(100% + var(--cut-size) + var(--stitch-fix)); margin-bottom: calc((var(--cut-size) + var(--stitch-fix)) * -1); clip-path: polygon(0 0, 100% 0, 100% calc(100% - (var(--cut-size) + var(--hairline))), 0 100%); border-bottom: 1px solid rgba(255,255,255,0.15); }
+
+/* RIGHT COL */
+.rightCol { grid-row: 2 / 3; grid-column: 3 / 4; display: grid; grid-template-rows: 1fr 1fr; gap: var(--geometry-gap); }
+.rightCol > button:first-child { height: calc(100% + var(--cut-size) + var(--stitch-fix)); margin-top: calc((var(--cut-size) + var(--stitch-fix)) * -1); clip-path: polygon(0 calc(var(--cut-size) + var(--hairline)), 100% 0, 100% 100%, 0 100%); border-top: 1px solid rgba(255,255,255,0.15); }
+.rightCol > button:last-child { height: calc(100% + var(--cut-size) + var(--stitch-fix)); margin-bottom: calc((var(--cut-size) + var(--stitch-fix)) * -1); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - (var(--cut-size) + var(--hairline)))); border-bottom: 1px solid rgba(255,255,255,0.15); }
+
+/* --- RESPONSIVE ADJUSTMENT --- */
+@media (max-width: 1024px) {
+  .layoutGrid {
+    grid-template-rows: 80px 1fr 80px;
+    grid-template-columns: 80px 1fr 80px;
+  }
+}

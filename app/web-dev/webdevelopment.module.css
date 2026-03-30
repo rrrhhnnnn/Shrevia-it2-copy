@@ -1,0 +1,571 @@
+/* ==========================================================================
+   1. STRICT CORE CONFIGURATION (RULE 1 FOLLOWED)
+   ========================================================================== */
+   html, body {
+    height: 100%;
+    margin: 0;
+    background: #000;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    color: #fff;
+    overflow-x: hidden;
+  }
+
+  /* FIXED BACKGROUND - EXACT AS REQUESTED */
+  /* Note: Class name matches the TSX variable 'bgGlassyClean' */
+  .bgGlassyClean {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(180deg, #050506 0%, #0b0b0d 60%);
+    overflow: hidden;
+    z-index: -50;
+    pointer-events: none;
+  }
+
+  /* SUBTLE NOISE (Optional but recommended for Premium feel on dark bg) */
+  .noiseOverlay {
+    position: fixed;
+    inset: 0;
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: -49;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+  }
+
+  /* AMBIENT ORBS - Kept subtle to not disturb the main theme */
+  .orbPrimary {
+    position: fixed;
+    top: -10%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100vw;
+    height: 80vh;
+    background: radial-gradient(circle, rgba(255,255,255,0.02) 0%, transparent 60%);
+    filter: blur(120px);
+    z-index: -48;
+    pointer-events: none;
+  }
+
+  /* ==========================================================================
+     2. GLOBAL VARIABLES (NAVBAR INSPIRED PALETTE)
+     ========================================================================== */
+  .wrapper {
+    position: relative;
+    width: 100%;
+    overflow-x: hidden;
+    
+    /* Stronger Glass Variables based on Navbar reference */
+    --card-bg: rgba(20, 20, 25, 0.6);
+    --card-border: rgba(255, 255, 255, 0.12);
+    --card-border-top: rgba(255, 255, 255, 0.35); /* The Shiny Highlight */
+    --card-shadow: 
+        0 20px 40px -10px rgba(0,0,0,0.6), 
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.15),
+        0 0 0 1px rgba(255, 255, 255, 0.05);
+    
+    --text-secondary: #9CA3AF; /* Matching Navbar Text */
+    --ease-premium: cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 10;
+  }
+
+  /* Animations */
+  @keyframes floatIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes glowPulse {
+    0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.1); }
+    100% { box-shadow: 0 0 20px 2px rgba(255,255,255,0.05); }
+  }
+
+  /* ==========================================================================
+     3. HERO SECTION
+     ========================================================================== */
+  .heroSection {
+    padding: 20vh 0 12vh 0;
+    text-align: center;
+    position: relative;
+  }
+
+  .badgeWrapper {
+    display: inline-flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+    animation: floatIn 0.8s var(--ease-premium);
+  }
+
+  /* Badge Highlighting */
+  .badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 100px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 20px rgba(255,255,255,0.05);
+    transition: all 0.3s ease;
+  }
+
+  .badge:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-2px);
+  }
+
+  .badgeDot {
+    width: 6px;
+    height: 6px;
+    background: #4ade80;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #4ade80;
+  }
+
+  .badgeText {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: #ccc;
+  }
+
+  .heroTitle {
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin: 0 0 1.5rem 0;
+    /* Gradient Text */
+    background: linear-gradient(180deg, #fff 20%, #888 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 30px rgba(255,255,255,0.1));
+    animation: floatIn 1s var(--ease-premium) 0.1s backwards;
+  }
+
+  .heroSub {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto;
+    font-weight: 400;
+    animation: floatIn 1s var(--ease-premium) 0.2s backwards;
+  }
+
+  /* ==========================================================================
+     4. BENTO GRID (THE VISIBILITY UPGRADE)
+     ========================================================================== */
+  .sectionHeader {
+    margin-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 1.5rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .sectionLabel {
+    display: block;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #666;
+    margin-bottom: 0.5rem;
+  }
+
+  .sectionTitle {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 0;
+  }
+
+  .bentoGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, minmax(320px, auto));
+    gap: 24px;
+    margin-bottom: 8rem;
+  }
+
+  /* --- CARD STYLING: INSPIRED BY NAVBAR --- */
+  .card {
+    /* Background Visibility increased */
+    background: var(--card-bg);
+    backdrop-filter: blur(40px) saturate(180%);
+    -webkit-backdrop-filter: blur(40px) saturate(180%);
+    
+    /* Borders & Highlights */
+    border: 1px solid var(--card-border);
+    border-top: 1px solid var(--card-border-top); /* Shiny Top */
+    border-bottom: 1px solid rgba(0,0,0,0.5);
+    
+    border-radius: 32px;
+    padding: 2.5rem;
+    
+    /* Deep Shadow for Pop */
+    box-shadow: var(--card-shadow);
+    
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.4s var(--ease-premium);
+  }
+
+  /* Hover State: More Light */
+  .card:hover {
+    transform: translateY(-6px);
+    background: rgba(30, 30, 35, 0.7);
+    border-color: rgba(255, 255, 255, 0.25);
+    border-top-color: rgba(255, 255, 255, 0.6); /* Brighter Shine on hover */
+    box-shadow: 
+        0 30px 60px -15px rgba(0,0,0,0.7),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.3);
+  }
+
+  .cardSpan2 { grid-column: span 2; }
+  .cardRow2 { grid-row: span 2; }
+
+  /* Card Icon Box */
+  .cardIcon {
+    width: 56px;
+    height: 56px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    margin-bottom: 1.5rem;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);
+  }
+
+  .cardTitle {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 0.8rem 0;
+  }
+
+  .cardDesc {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 2rem;
+  }
+
+  .tag {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 6px 14px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 50px;
+    color: #ccc;
+  }
+
+  /* Phone Mockup Styling */
+  .phoneFrame {
+    margin-top: auto;
+    width: 100%;
+    height: 160px;
+    background: #000;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-bottom: none;
+    border-radius: 20px 20px 0 0;
+    position: relative;
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .phoneNotch {
+    position: absolute;
+    top: 8px;
+    width: 60px;
+    height: 16px;
+    background: #111;
+    border-radius: 100px;
+    z-index: 2;
+  }
+
+  .phoneScreen {
+    width: 92%;
+    height: 88%;
+    background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+    border-radius: 14px 14px 0 0;
+    position: relative;
+    top: 6px;
+  }
+
+  .phoneAppIcon {
+    width: 36px;
+    height: 36px;
+    background: #fff;
+    border-radius: 8px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 2px 10px rgba(255,255,255,0.2);
+  }
+
+  /* ==========================================================================
+     5. TECH STACK STRIP
+     ========================================================================== */
+  .techStrip {
+    margin: 6rem 0;
+    padding: 3rem 0;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.01);
+  }
+
+  .techContainer {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+
+  .techItem {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #555;
+    transition: all 0.3s ease;
+  }
+
+  .techItem:hover {
+    color: #fff;
+    text-shadow: 0 0 15px rgba(255,255,255,0.5);
+    transform: translateY(-2px);
+  }
+
+  /* ==========================================================================
+     6. CORE SERVICES (High Contrast Visuals)
+     ========================================================================== */
+  .serviceRow {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 4rem;
+    margin-bottom: 6rem;
+    align-items: center;
+  }
+
+  .serviceRow.reverse {
+    grid-template-columns: 1.2fr 0.8fr;
+  }
+
+  .serviceVisual {
+    height: 340px;
+    /* Visuals also get the high-vis treatment */
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-top: 1px solid var(--card-border-top);
+    box-shadow: var(--card-shadow);
+    border-radius: 32px;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .meshGrid {
+    position: absolute;
+    inset: -20%;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 30px 30px;
+    transform: perspective(600px) rotateX(60deg);
+    opacity: 0.3;
+    animation: gridFloat 20s linear infinite;
+  }
+
+  @keyframes gridFloat {
+    0% { transform: perspective(600px) rotateX(60deg) translateY(0); }
+    100% { transform: perspective(600px) rotateX(60deg) translateY(30px); }
+  }
+
+  .serviceContent {
+    padding: 1rem;
+  }
+
+  .serviceHead {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #fff;
+  }
+
+  .serviceList {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+    margin-top: 2rem;
+  }
+
+  .listItem {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #aaa;
+    font-size: 1rem;
+    transition: 0.3s;
+  }
+
+  .listItem:hover {
+    color: #fff;
+  }
+
+  .checkIcon {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+  }
+
+  /* ==========================================================================
+     7. STATS HUD (Glass Panel)
+     ========================================================================== */
+  .statsContainer {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    
+    /* Stats Box High Vis */
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-top: 1px solid var(--card-border-top);
+    border-radius: 24px;
+    backdrop-filter: blur(20px);
+    box-shadow: var(--card-shadow);
+    
+    margin-bottom: 8rem;
+    overflow: hidden;
+  }
+
+  .statBox {
+    padding: 3.5rem 2rem;
+    text-align: center;
+    position: relative;
+    transition: background 0.3s;
+  }
+
+  .statBox:hover {
+    background: rgba(255,255,255,0.03);
+  }
+
+  .statBox:not(:last-child) {
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .statValue {
+    display: block;
+    font-size: 3rem;
+    font-weight: 800;
+    background: linear-gradient(180deg, #fff, #999);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+  }
+
+  .statLabel {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: #666;
+  }
+
+  /* ==========================================================================
+     8. CTA FOOTER
+     ========================================================================== */
+  .ctaSection {
+    position: relative;
+    padding: 8rem 0;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    background: radial-gradient(circle at center, rgba(255,255,255,0.02) 0%, transparent 60%);
+  }
+
+  .ctaGlow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    height: 300px;
+    background: rgba(255,255,255,0.05);
+    filter: blur(80px);
+    z-index: -1;
+  }
+
+  .ctaButton {
+    display: inline-block;
+    padding: 1.2rem 3.5rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #000;
+    background: #fff;
+    border-radius: 100px;
+    text-decoration: none;
+    margin-top: 2.5rem;
+    transition: all 0.3s;
+    box-shadow: 0 0 20px rgba(255,255,255,0.2);
+  }
+
+  .ctaButton:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 40px rgba(255,255,255,0.4);
+  }
+
+  /* ==========================================================================
+     9. RESPONSIVE
+     ========================================================================== */
+  @media (max-width: 1024px) {
+    .bentoGrid { grid-template-columns: 1fr 1fr; }
+    .cardSpan2 { grid-column: span 2; }
+    .cardRow2 { grid-row: span 1; }
+    .serviceRow, .serviceRow.reverse { grid-template-columns: 1fr; gap: 2rem; }
+    .serviceVisual { height: 250px; }
+  }
+
+  @media (max-width: 768px) {
+    .heroTitle { font-size: 3.5rem; }
+    .bentoGrid { grid-template-columns: 1fr; }
+    .cardSpan2 { grid-column: span 1; }
+    .statsContainer { grid-template-columns: 1fr 1fr; }
+    .statBox:not(:last-child) { border-right: none; }
+    .statBox { border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .techContainer { flex-direction: column; gap: 1.5rem; }
+  }

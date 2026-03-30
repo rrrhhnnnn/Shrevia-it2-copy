@@ -1,0 +1,786 @@
+/* =========================================
+   BASE & THEME (STRICTLY MAINTAINED)
+   ========================================= */
+
+.mainWrapper {
+    width: 100%;
+    min-height: 100vh;
+    color: #fff; /* Zinc-100 */
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    letter-spacing: -0.015em;
+    overflow-x: hidden;
+    position: relative;
+    background: #000; /* Strict Base */
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+
+    /* REFERENCE VARIABLES FROM YOUR FILE */
+    --card-bg: rgba(20, 20, 25, 0.6);
+    --card-border: rgba(255, 255, 255, 0.12);
+    --card-border-top: rgba(255, 255, 255, 0.35); /* The Shiny Highlight */
+    --card-shadow: 
+        0 20px 40px -10px rgba(0,0,0,0.6), 
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.15),
+        0 0 0 1px rgba(255, 255, 255, 0.05);
+    --ease-premium: cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* User's Strict Background Rule applied to Module Class */
+.bgGlassyClean {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(180deg, #050506 0%, #0b0b0d 60%);
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Optional Noise overlay for texture if needed */
+.mainWrapper::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+}
+
+.container {
+    position: relative;
+    z-index: 10;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 160px 24px 140px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 200px;
+}
+
+/* =========================================
+   ANIMATIONS & UTILS (Soft Engine)
+   ========================================= */
+
+@keyframes floatUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* The "High Vis" Glass Mixin (Matches your Reference) */
+.glassPanel {
+    background: var(--card-bg);
+    backdrop-filter: blur(40px) saturate(180%);
+    -webkit-backdrop-filter: blur(40px) saturate(180%);
+    
+    border: 1px solid var(--card-border);
+    border-top: 1px solid var(--card-border-top); /* Shiny Top */
+    box-shadow: var(--card-shadow);
+    
+    border-radius: 32px;
+    transition: all 0.4s var(--ease-premium);
+}
+
+/* =========================================
+   HERO SECTION (High Contrast)
+   ========================================= */
+
+.heroSection {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 1000px;
+    animation: floatUp 1.2s var(--ease-premium);
+}
+
+.metallicBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 100px;
+    font-size: 0.85rem;
+    color: #ccc;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    margin-bottom: 40px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 20px rgba(255,255,255,0.05);
+    transition: all 0.3s ease;
+}
+
+.metallicBadge:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+.heroTitle {
+    font-size: 6.5rem;
+    font-weight: 800;
+    line-height: 1;
+    margin: 0 0 32px 0;
+    letter-spacing: -0.03em;
+    color: #fff;
+    /* High Glow Text Shadow */
+    filter: drop-shadow(0 0 30px rgba(255,255,255,0.15));
+}
+
+/* Matching the gradient from your reference */
+.silverGradient {
+    background: linear-gradient(180deg, #fff 20%, #888 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+}
+
+.heroSubText {
+    font-size: 1.5rem;
+    line-height: 1.6;
+    color: #9CA3AF; /* Matching reference secondary text */
+    max-width: 800px;
+    margin-bottom: 60px;
+    font-weight: 400;
+    opacity: 1;
+}
+
+.heroFooter p {
+    font-size: 1.2rem;
+    color: #71717a;
+    border-left: 2px solid rgba(255, 255, 255, 0.2);
+    padding-left: 24px;
+    line-height: 1.6;
+    transition: border-color 0.5s ease;
+}
+
+.heroFooter:hover p {
+    border-left-color: rgba(255, 255, 255, 0.6);
+}
+
+.whiteHighlight {
+    color: #fff;
+    font-weight: 600;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+/* =========================================
+   PHILOSOPHY (Floating & Soft)
+   ========================================= */
+
+.philosophyLayer {
+    display: flex;
+    align-items: flex-start;
+    gap: 120px;
+    padding: 80px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    transition: border-color 0.5s ease;
+}
+
+.philosophyLayer:hover {
+    border-top-color: rgba(255, 255, 255, 0.2);
+}
+
+.contentLeft {
+    flex: 0.6;
+}
+
+.iconSilver {
+    color: #9CA3AF;
+    margin-bottom: 32px;
+    transition: all 0.4s var(--ease-premium);
+}
+
+.philosophyLayer:hover .iconSilver {
+    color: #fff;
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.4));
+}
+
+.headingLg {
+    font-size: 3.5rem;
+    line-height: 1.1;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.03em;
+}
+
+.contentRight {
+    flex: 1.4;
+}
+
+.contentRight p {
+    font-size: 1.3rem;
+    line-height: 1.8;
+    color: #d4d4d8;
+    margin-bottom: 32px;
+    font-weight: 400;
+}
+
+.separator {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, #52525b, transparent);
+    margin: 40px 0;
+}
+
+.smallNote {
+    font-size: 1.1rem !important;
+    color: #71717a !important;
+}
+
+/* =========================================
+   INTELLIGENCE (Reactive Glass)
+   ========================================= */
+
+.intelligenceSection {
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+}
+
+.sectionHeader h3 {
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+    color: #fff;
+    font-weight: 700;
+}
+
+.sectionHeader p {
+    color: #a1a1aa;
+    font-size: 1.2rem;
+}
+
+.dualGlassGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.glassPane {
+    composes: glassPanel;
+    padding: 70px 60px;
+    display: flex;
+    flex-direction: column;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+}
+
+/* High Contrast Hover */
+.glassPane:hover {
+    transform: translateY(-6px);
+    background: rgba(30, 30, 35, 0.75);
+    border-color: rgba(255, 255, 255, 0.25);
+    border-top-color: rgba(255, 255, 255, 0.7); /* Brighter Shine */
+    box-shadow: 
+        0 30px 60px -15px rgba(0,0,0,0.7),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.3);
+}
+
+.paneHeader {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 32px;
+    color: #fff;
+}
+
+.paneHeader h4 {
+    font-size: 2rem;
+    margin: 0;
+    font-weight: 700;
+}
+
+.glassPane p {
+    color: #a1a1aa;
+    line-height: 1.7;
+    margin-bottom: 50px;
+    font-size: 1.15rem;
+}
+
+.bulletList {
+    list-style: none;
+    padding: 0;
+    margin: auto 0 40px 0;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 30px;
+}
+
+.bulletList li {
+    padding: 12px 0;
+    color: #d4d4d8;
+    display: flex;
+    align-items: center;
+    font-size: 1.1rem;
+    transition: transform 0.4s var(--ease-premium);
+}
+
+.bulletList li:hover {
+    transform: translateX(10px);
+    color: #fff;
+    text-shadow: 0 0 10px rgba(255,255,255,0.3);
+}
+
+.bulletList li::before {
+    content: '';
+    display: block;
+    width: 6px;
+    height: 6px;
+    background: #52525b;
+    border-radius: 50%;
+    margin-right: 16px;
+    transition: all 0.4s ease;
+}
+
+.bulletList li:hover::before {
+    background: #fff;
+    box-shadow: 0 0 10px rgba(255,255,255,0.8);
+}
+
+.bottomTag {
+    font-size: 0.8rem;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-weight: 600;
+    transition: color 0.4s ease;
+}
+
+.glassPane:hover .bottomTag {
+    color: #9CA3AF;
+}
+
+/* =========================================
+   MONOPOLY (Deep Immersion)
+   ========================================= */
+
+.monopolyZone {
+    /* Richer Gradient */
+    background: radial-gradient(100% 120% at 50% 10%, #151518 0%, #000000 100%);
+    padding: 160px 100px;
+    border-radius: 48px;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-top: 1px solid rgba(255,255,255,0.2); /* Highlight top */
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 0 100px rgba(0,0,0,0.5);
+}
+
+.monoContainer {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.monoLabel {
+    color: #666;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin-bottom: 24px;
+    font-weight: 600;
+}
+
+.monoTitle {
+    font-size: 5rem;
+    line-height: 1;
+    color: #fff;
+    margin-bottom: 100px;
+    letter-spacing: -0.04em;
+    /* High contrast text gradient */
+    background: linear-gradient(180deg, #fff 0%, #71717a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 20px rgba(255,255,255,0.1));
+}
+
+.monoContent {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+}
+
+.monoBlock h5 {
+    font-size: 1.6rem;
+    color: #fff;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-shadow: 0 0 15px rgba(255,255,255,0.1);
+}
+
+.monoBlock h5::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255,255,255,0.15);
+}
+
+.monoBlock p {
+    color: #a1a1aa;
+    line-height: 1.9;
+    margin-bottom: 24px;
+    font-size: 1.2rem;
+}
+
+.monoImpact {
+    color: #fff !important;
+    font-weight: 600;
+    padding-left: 20px;
+    border-left: 2px solid rgba(255,255,255,0.5);
+    text-shadow: 0 0 20px rgba(255,255,255,0.2);
+}
+
+/* =========================================
+   CORE ECOSYSTEM (The Reference Card Style)
+   ========================================= */
+
+.servicesSection {
+    position: relative;
+}
+
+.servicesHeader {
+    font-size: 4.5rem;
+    margin-bottom: 100px;
+    color: #fff;
+    letter-spacing: -0.03em;
+}
+
+.masonryGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 24px; /* Slight gap back to show borders better */
+}
+
+/* The Card: Matches Reference .card style */
+.serviceCard {
+    display: grid;
+    grid-template-columns: 100px 1fr; 
+    grid-template-rows: auto auto auto;
+    grid-template-areas: 
+        "icon title"
+        "icon desc"
+        "icon detail";
+    
+    padding: 80px 60px;
+    
+    /* Strict adherence to Reference Variables */
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-top: 1px solid var(--card-border-top); /* Shiny Top */
+    box-shadow: var(--card-shadow);
+    
+    transition: all 0.4s var(--ease-premium);
+    border-radius: 32px;
+    margin: 0; /* Reset margins */
+    cursor: pointer;
+}
+
+/* Hover: The "Lift" & "Shine" */
+.serviceCard:hover {
+    transform: translateY(-6px);
+    background: rgba(30, 30, 35, 0.75);
+    border-color: rgba(255, 255, 255, 0.25);
+    border-top-color: rgba(255, 255, 255, 0.7); /* Brighter Shine */
+    box-shadow: 
+        0 30px 60px -15px rgba(0,0,0,0.7),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.3);
+    z-index: 2;
+}
+
+.serviceCard:hover h4 {
+    text-shadow: 0 0 40px rgba(255,255,255,0.4);
+    color: #fff;
+}
+
+.cardIcon {
+    grid-area: icon;
+    display: flex;
+    align-items: flex-start;
+    padding-top: 10px;
+    color: #9CA3AF;
+    transition: all 0.4s var(--ease-premium);
+}
+
+.serviceCard:hover .cardIcon {
+    color: #fff;
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 15px rgba(255,255,255,0.4));
+}
+
+.serviceCard h4 {
+    grid-area: title;
+    font-size: 2.5rem;
+    margin: 0 0 16px 0;
+    color: #fff;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    transition: color 0.4s ease;
+}
+
+.serviceCard p {
+    grid-area: desc;
+    color: #a1a1aa;
+    line-height: 1.7;
+    font-size: 1.25rem;
+    margin-bottom: 24px;
+    max-width: 900px;
+    opacity: 1;
+}
+
+.subDetail {
+    grid-area: detail;
+    font-size: 1.05rem;
+    color: #555;
+    font-family: monospace;
+    letter-spacing: 0.5px;
+    transition: color 0.4s ease;
+}
+
+.serviceCard:hover .subDetail {
+    color: #ccc;
+}
+
+/* =========================================
+   CUSTOM & SCALABLE (Flow)
+   ========================================= */
+
+.flowSection {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 120px;
+    padding: 120px 0;
+}
+
+.flowItem {
+    padding: 0;
+    transition: transform 0.6s var(--ease-premium);
+}
+
+.flowItem:hover {
+    transform: translateY(-10px);
+}
+
+.faintIcon {
+    color: #fff;
+    opacity: 0.2;
+    margin-bottom: 32px;
+    transition: all 0.6s ease;
+}
+
+.flowItem:hover .faintIcon {
+    opacity: 1;
+    filter: drop-shadow(0 0 30px rgba(255,255,255,0.4));
+    transform: scale(1.1);
+}
+
+.flowItem h3 {
+    font-size: 3rem;
+    margin-bottom: 24px;
+    color: #fff;
+    letter-spacing: -0.03em;
+}
+
+.flowItem p {
+    color: #d4d4d8;
+    line-height: 1.8;
+    font-size: 1.3rem;
+    opacity: 0.8;
+}
+
+/* =========================================
+   FOOTER (Clean Finish)
+   ========================================= */
+
+.footerSection {
+    display: flex;
+    flex-direction: column;
+    gap: 160px;
+}
+
+.footerGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+}
+
+.whyColumn h2 {
+    font-size: 3rem;
+    margin-bottom: 50px;
+    color: #fff;
+    font-weight: 700;
+}
+
+.whyColumn ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 60px;
+}
+
+.whyColumn ul li {
+    padding: 24px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    color: #a1a1aa;
+    font-size: 1.3rem;
+    transition: all 0.4s ease;
+    cursor: default;
+}
+
+.whyColumn ul li:hover {
+    padding-left: 20px;
+    color: #fff;
+    border-bottom-color: rgba(255,255,255,0.3);
+}
+
+.quote {
+    font-style: italic;
+    color: #9CA3AF;
+    font-size: 1.4rem;
+    line-height: 1.6;
+    border-left: 2px solid rgba(255,255,255,0.2);
+    padding-left: 30px;
+    transition: border-color 0.4s ease;
+}
+
+.quote:hover {
+    border-left-color: #fff;
+}
+
+/* Rule Box: The Ultimate Glass */
+.ruleBox {
+    composes: glassPanel;
+    padding: 80px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0) 100%);
+    /* Extra border override for Rule Box */
+    border: 1px solid rgba(255,255,255,0.1);
+    border-top: 1px solid rgba(255,255,255,0.3);
+}
+
+.ruleBox h3 {
+    color: #fff;
+    margin-bottom: 30px;
+    font-size: 2rem;
+}
+
+.ruleTags {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 50px;
+}
+
+.ruleTags span {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 12px 24px;
+    font-size: 1rem;
+    color: #a1a1aa;
+    border-radius: 12px;
+    transition: all 0.4s ease;
+}
+
+.ruleTags span:hover {
+    background: rgba(255,255,255,0.15);
+    border-color: rgba(255,255,255,0.4);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.ruleConclusion {
+    font-size: 2.2rem;
+    color: #fff;
+    margin-bottom: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.finalCta {
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.finalCta h2 {
+    font-size: 4.5rem;
+    color: #fff;
+    margin-bottom: 40px;
+    letter-spacing: -0.04em;
+    filter: drop-shadow(0 0 30px rgba(255,255,255,0.1));
+}
+
+.finalCta p {
+    color: #a1a1aa;
+    margin-bottom: 80px;
+    font-size: 1.4rem;
+    line-height: 1.6;
+}
+
+/* Silver Button: High Vis Glow */
+.silverButton {
+    background: #fff;
+    color: #000;
+    border: none;
+    padding: 30px 60px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    transition: all 0.3s var(--ease-premium);
+    border-radius: 999px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(255,255,255,0.2);
+}
+
+.silverButton:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 50px rgba(255,255,255,0.5);
+    background: #fff;
+}
+
+/* Button Ripple Shine */
+.silverButton::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+    transform: skewX(-20deg);
+    transition: 0.8s ease;
+    opacity: 0;
+}
+
+.silverButton:hover::after {
+    left: 150%;
+    opacity: 1;
+    transition: 0.8s ease;
+}
+
+/* =========================================
+   RESPONSIVE (Fluid)
+   ========================================= */
+
+@media (max-width: 900px) {
+    .container { padding-top: 120px; gap: 120px; }
+    .heroTitle { font-size: 4rem; }
+    .philosophyLayer { flex-direction: column; gap: 50px; }
+    .dualGlassGrid { grid-template-columns: 1fr; }
+    .monoContent { grid-template-columns: 1fr; gap: 50px; }
+    .serviceCard { 
+        margin: 0;
+        padding: 50px 0;
+        grid-template-columns: 1fr; 
+        grid-template-areas: "icon" "title" "desc" "detail";
+        gap: 20px;
+    }
+    .flowSection { grid-template-columns: 1fr; gap: 80px; }
+    .footerGrid { grid-template-columns: 1fr; }
+} 
